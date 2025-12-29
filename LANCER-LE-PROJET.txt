@@ -1,0 +1,111 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                   EVENTVERSE - COMMENT LANCER LE PROJET                       ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+📋 METHODE LA PLUS SIMPLE (3 CLICS)
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Assure-toi que MySQL tourne avec la base "jee" créée
+
+2. Double-clique sur le fichier :
+   
+   ➤  RUN.bat
+   
+   (à la racine du projet C:\Users\MSI\Downloads\JEE)
+
+3. Attends 2-3 minutes que les 8 fenêtres CMD s'ouvrent et que les services démarrent
+
+4. Ouvre ton navigateur sur :
+   
+   ➤  http://localhost:8080image.png
+   
+   Tu verras l'interface web avec tous les boutons pour tester les API
+
+
+═══════════════════════════════════════════════════════════════════════════════
+📊 VERIFICATION
+═══════════════════════════════════════════════════════════════════════════════
+
+Après le démarrage, tu devrais avoir 8 fenêtres CMD ouvertes :
+
+  [Fenêtre 1] Config Server        → port 8888
+  [Fenêtre 2] Eureka Server        → port 8761
+  [Fenêtre 3] User Service         → port 8091
+  [Fenêtre 4] Event Service        → port 8092
+  [Fenêtre 5] Booking Service      → port 8093
+  [Fenêtre 6] Payment Service      → port 8094
+  [Fenêtre 7] Notification Service → port 8095
+  [Fenêtre 8] API Gateway          → port 8080 ★ POINT D'ENTREE
+
+Chaque fenêtre doit afficher "Started [NomDuService]Application" à la fin.
+
+
+═══════════════════════════════════════════════════════════════════════════════
+🌐 URLS A TESTER
+═══════════════════════════════════════════════════════════════════════════════
+
+Interface web :       http://localhost:8080
+Eureka Dashboard :    http://localhost:8761
+Liste événements :    http://localhost:8080/api/events
+Health Gateway :      http://localhost:8080/actuator/health
+
+
+═══════════════════════════════════════════════════════════════════════════════
+⚠️  PROBLEMES COURANTS
+═══════════════════════════════════════════════════════════════════════════════
+
+❌ MySQL n'est pas démarré
+   → Démarre MySQL et crée la base : CREATE DATABASE jee;
+
+❌ Port 8080 déjà utilisé
+   → Ferme l'application qui occupe le port ou change le port dans 
+     backend/api-gateway/src/main/resources/application.yml
+
+❌ "JAVA_HOME not found"
+   → Vérifie que le JDK est bien installé dans C:\Program Files\Java\jdk-24
+
+❌ Services ne démarrent pas
+   → Lis les logs dans les fenêtres CMD pour voir l'erreur exacte
+
+
+═══════════════════════════════════════════════════════════════════════════════
+🛑 ARRETER L'APPLICATION
+═══════════════════════════════════════════════════════════════════════════════
+
+Appuie sur Ctrl+C dans chaque fenêtre CMD, ou ferme-les simplement.
+
+Ordre recommandé :
+  1. API Gateway
+  2. Services métier (user, event, booking, payment, notification)
+  3. Eureka Server
+  4. Config Server
+
+
+═══════════════════════════════════════════════════════════════════════════════
+💡 CONSEIL
+═══════════════════════════════════════════════════════════════════════════════
+
+Pour voir l'interface Angular complète (au lieu de la page HTML simple) :
+
+1. Ouvre PowerShell
+2. cd C:\Users\MSI\Downloads\JEE\frontend
+3. & "C:\Program Files\nodejs\npm.cmd" start
+4. Quand Angular demande les analytics, tape N puis Entrée
+5. Va sur http://localhost:4200
+
+L'UI Angular utilisera automatiquement les API du gateway (8080) via le proxy.
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ C'est tout ! Double-clique sur RUN.bat et ouvre http://localhost:8080
+
+═══════════════════════════════════════════════════════════════════════════════
+
+
+
+
+
+
+
+

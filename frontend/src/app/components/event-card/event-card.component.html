@@ -1,0 +1,49 @@
+<div class="card">
+  <!-- Badge de statut -->
+  <div class="status-badge" *ngIf="statusLabel">
+    {{ statusLabel }}
+  </div>
+  
+  <!-- Message de succès -->
+  <div class="success-toast" *ngIf="showSuccess">
+    ✓ Ajouté au panier !
+  </div>
+  
+  <div class="meta">
+    <span class="category">🎫 {{ event.category }}</span>
+    <span class="date">📅 {{ event.eventDate | date: 'dd/MM/yyyy' }}</span>
+  </div>
+  
+  <h3>{{ event.title }}</h3>
+  <p class="description">{{ event.description }}</p>
+  
+  <div class="location">
+    📍 {{ event.location }}
+  </div>
+  
+  <div class="price-section">
+    <span class="price">{{ event.price | number:'1.0-0' }} MAD</span>
+    <span class="price-label">par billet</span>
+  </div>
+  
+  <!-- Sélecteur de quantité + Bouton Ajouter au panier -->
+  <div class="cart-actions">
+    <div class="quantity-selector">
+      <button class="qty-btn" (click)="decrementQuantity()" [disabled]="quantity <= 1">
+        −
+      </button>
+      <input type="number" 
+             [(ngModel)]="quantity" 
+             min="1" 
+             max="4" 
+             class="qty-input"
+             readonly>
+      <button class="qty-btn" (click)="incrementQuantity()" [disabled]="quantity >= 4">
+        +
+      </button>
+    </div>
+    <button class="add-cart-btn" (click)="addToCart()">
+      🛒 Ajouter au panier
+    </button>
+  </div>
+</div>

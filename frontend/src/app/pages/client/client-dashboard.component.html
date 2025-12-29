@@ -1,0 +1,50 @@
+<section class="hero">
+  <div>
+    <h2>Pilotez vos sorties</h2>
+    <p>Réservez jusqu'à 4 billets par événement, payez via l'API Paiement et recevez vos notifications en temps réel.</p>
+  </div>
+</section>
+
+<!-- CHARGEMENT -->
+<section class="loading-state" *ngIf="loading">
+  <div class="spinner"></div>
+  <p>⏳ Chargement des événements validés...</p>
+</section>
+
+<!-- ERREUR -->
+<section class="error-state" *ngIf="error && !loading">
+  <h3>⚠️ Erreur de chargement</h3>
+  <p>{{ error }}</p>
+  <button class="retry-btn" (click)="loadValidatedEvents()">🔄 Réessayer</button>
+</section>
+
+<!-- ÉVÉNEMENTS VALIDÉS -->
+<section class="grid" *ngIf="!loading && !error && events.length">
+  <app-event-card *ngFor="let event of events" [event]="event"></app-event-card>
+</section>
+
+<!-- AUCUN ÉVÉNEMENT -->
+<ng-template #noEvents>
+  <section class="empty-message" *ngIf="!loading && !error">
+    <h3>Aucun événement validé pour le moment</h3>
+    <p>Revenez un peu plus tard : de nouveaux événements apparaîtront dès qu'ils sont validés par l'administration.</p>
+  </section>
+</ng-template>
+
+<section class="timeline" *ngIf="bookings.length">
+  <h3>Mes dernières réservations</h3>
+  <article *ngFor="let booking of bookings">
+    <div>
+      <strong>Réservation #{{ booking.id }}</strong>
+      <span>{{ booking.createdAt | date: 'short' }}</span>
+    </div>
+    <div>
+      <span>Status : {{ booking.status }}</span>
+      <span>Total : {{ booking.totalAmount | currency:'EUR':'symbol-narrow' }}</span>
+    </div>
+  </article>
+</section>
+
+<!-- Widget Panier Flottant E-Commerce -->
+<app-cart-widget></app-cart-widget>
+

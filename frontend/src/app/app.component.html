@@ -1,0 +1,23 @@
+<div class="shell" *ngIf="isAuthenticated; else loginOnly">
+  <header>
+    <div class="brand">
+      <h1>{{ title }}</h1>
+      <p>Plateforme micro-services pour événements</p>
+    </div>
+    <nav>
+      <a routerLink="/client" routerLinkActive="active" *ngIf="hasRole('CLIENT') || hasRole('ROLE_CLIENT')">Client</a>
+      <a routerLink="/organizer" routerLinkActive="active" *ngIf="hasRole('ORGANIZER') || hasRole('ROLE_ORGANIZER') || hasRole('ADMIN') || hasRole('ROLE_ADMIN')">Organisateur</a>
+      <a routerLink="/admin" routerLinkActive="active" *ngIf="hasRole('ADMIN') || hasRole('ROLE_ADMIN')">Admin</a>
+      <button class="btn-logout" (click)="logout()">Déconnexion</button>
+    </nav>
+  </header>
+
+  <main>
+    <router-outlet></router-outlet>
+  </main>
+</div>
+
+<ng-template #loginOnly>
+  <router-outlet></router-outlet>
+</ng-template>
+

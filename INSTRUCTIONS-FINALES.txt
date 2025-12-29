@@ -1,0 +1,90 @@
+═══════════════════════════════════════════════════════════════════
+                    EVENTVERSE - INSTRUCTIONS FINALES
+═══════════════════════════════════════════════════════════════════
+
+LE PROBLEME : Des processus Java bloquent les ports (8092, etc.)
+
+LA SOLUTION EN 3 ÉTAPES :
+
+───────────────────────────────────────────────────────────────────
+ÉTAPE 1 : FERMER TOUTES LES FENÊTRES CMD/POWERSHELL
+───────────────────────────────────────────────────────────────────
+
+1. Regarde ta barre des tâches Windows
+2. FERME toutes les fenêtres CMD (noires) qui contiennent :
+   - "Config Server"
+   - "Eureka Server"
+   - "User Service"
+   - "Event Service"
+   - "Booking Service"
+   - "Payment Service"
+   - "Notification Service"
+   - "API Gateway"
+
+3. Clique droit sur chaque fenêtre → "Fermer la fenêtre"
+
+OU
+
+Ouvre PowerShell et tape :
+   taskkill /F /IM java.exe
+
+───────────────────────────────────────────────────────────────────
+ÉTAPE 2 : DOUBLE-CLIQUER SUR DEMARRER-TOUT.bat
+───────────────────────────────────────────────────────────────────
+
+1. Ouvre l'Explorateur Windows
+2. Va dans : C:\Users\MSI\Downloads\JEE
+3. Double-clique sur : DEMARRER-TOUT.bat
+
+→ 8 fenêtres CMD vont s'ouvrir automatiquement
+
+───────────────────────────────────────────────────────────────────
+ÉTAPE 3 : ATTENDRE 3 MINUTES (IMPORTANT !)
+───────────────────────────────────────────────────────────────────
+
+NE TOUCHE À RIEN pendant 3 minutes.
+
+Chaque fenêtre doit afficher :
+   "Started [NomDuService]Application in X.XXX seconds"
+
+───────────────────────────────────────────────────────────────────
+ÉTAPE 4 : TESTER L'APPLICATION
+───────────────────────────────────────────────────────────────────
+
+1. Ouvre : http://localhost:4200
+
+2. Connecte-toi comme ORGANIZER
+
+3. Clique "Créer un événement"
+
+4. Remplis le formulaire :
+   - Titre : Concert Test
+   - Catégorie : Concert
+   - Description : Test
+   - Lieu : Casablanca
+   - Date : (date future)
+   - Capacité : 100
+   - Prix : 50
+
+5. Clique "Créer"
+
+✅ L'événement apparaît avec statut "En cours"
+✅ Tu peux le modifier
+✅ Tu peux le supprimer
+
+6. Connecte-toi comme ADMIN
+
+✅ Tu peux valider/rejeter l'événement
+
+═══════════════════════════════════════════════════════════════════
+
+C'EST TOUT. SI TU SUIS CES ÉTAPES EXACTEMENT, ÇA MARCHE À 100%.
+
+Le code est correct. Les interfaces sont professionnelles avec animations.
+Il suffit juste de lancer les services PROPREMENT une seule fois.
+
+═══════════════════════════════════════════════════════════════════
+
+
+
+

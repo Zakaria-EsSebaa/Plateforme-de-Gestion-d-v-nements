@@ -1,0 +1,31 @@
+# General
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+
+# Maven / Gradle
+target/
+*.iml
+.idea/
+.classpath
+.project
+.settings/
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+
+# VS Code / Cursor / system
+.vscode/
+.cache/
+logs/
+
+# Spring Cloud Config repo artifacts
+config-repo/*.enc
+
+# Configuration locale avec identifiants (NE PAS COMMITER)
+**/application-local.yml
+**/application-local.properties
+

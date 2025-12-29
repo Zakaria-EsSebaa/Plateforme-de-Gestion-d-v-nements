@@ -1,0 +1,251 @@
+<div class="checkout-overlay" (click)="closeModal()">
+  <div class="checkout-modal" (click)="$event.stopPropagation()">
+    
+    <!-- ÉTAPE 1: Résumé de la commande -->
+    <div class="step-content" *ngIf="currentStep === 'summary'" [style.display]="currentStep === 'email' ? 'none' : 'block'">
+      <div class="modal-header">
+        <h2>📦 Récapitulatif de votre commande</h2>
+        <button class="close-btn" (click)="closeModal()">×</button>
+      </div>
+
+      <div class="order-summary">
+        <div class="summary-item" *ngFor="let item of items">
+          <div class="item-details">
+            <h4>{{ item.event.title }}</h4>
+            <p>📅 {{ item.event.eventDate | date:'dd/MM/yyyy' }} • 📍 {{ item.event.location }}</p>
+          </div>
+          <div class="item-pricing">
+            <span class="qty">{{ item.quantity }} billet(s)</span>
+            <span class="price">{{ item.event.price * item.quantity | number:'1.0-0' }} MAD</span>
+          </div>
+        </div>
+
+        <div class="order-total">
+          <span>Total à payer</span>
+          <span class="total-amount">{{ total | number:'1.0-0' }} MAD</span>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-cancel" (click)="closeModal()">Annuler</button>
+        <button class="btn-continue" (click)="goToPayment()">
+          Continuer vers le paiement →
+        </button>
+      </div>
+    </div>
+
+    <!-- ÉTAPE 2: Formulaire de paiement -->
+    <div class="step-content" *ngIf="currentStep === 'payment'" [style.display]="currentStep === 'email' ? 'none' : 'block'">
+      <div class="modal-header">
+        <h2>💳 Informations de paiement</h2>
+        <button class="close-btn" (click)="closeModal()">×</button>
+      </div>
+
+      <div class="payment-form">
+        <div class="payment-methods">
+          <label class="payment-method" [class.active]="paymentMethod === 'card'">
+            <input type="radio" name="method" value="card" [(ngModel)]="paymentMethod">
+            <span class="method-icon">💳</span>
+            <span class="method-name">Carte bancaire</span>
+          </label>
+          
+          <label class="payment-method paypal-method" [class.active]="paymentMethod === 'paypal'">
+            <input type="radio" name="method" value="paypal" [(ngModel)]="paymentMethod">
+            <div class="paypal-logo">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 124 33" width="80">
+                <path fill="#003087" d="M46.211 6.749h-6.839a.95.95 0 0 0-.939.802l-2.766 17.537a.57.57 0 0 0 .564.658h3.265a.95.95 0 0 0 .939-.803l.746-4.73a.95.95 0 0 1 .938-.803h2.165c4.505 0 7.105-2.18 7.784-6.5.306-1.89.013-3.375-.872-4.415-.972-1.142-2.696-1.746-4.985-1.746zM47 13.154c-.374 2.454-2.249 2.454-4.062 2.454h-1.032l.724-4.583a.57.57 0 0 1 .563-.481h.473c1.235 0 2.4 0 3.002.704.359.42.469 1.044.332 1.906zM66.654 13.075h-3.275a.57.57 0 0 0-.563.481l-.145.916-.229-.332c-.709-1.029-2.29-1.373-3.868-1.373-3.619 0-6.71 2.741-7.312 6.586-.313 1.918.132 3.752 1.22 5.031.998 1.176 2.426 1.666 4.125 1.666 2.916 0 4.533-1.875 4.533-1.875l-.146.91a.57.57 0 0 0 .562.66h2.95a.95.95 0 0 0 .939-.803l1.77-11.209a.568.568 0 0 0-.561-.658zm-4.565 6.374c-.316 1.871-1.801 3.127-3.695 3.127-.951 0-1.711-.305-2.199-.883-.484-.574-.668-1.391-.514-2.301.295-1.855 1.805-3.152 3.67-3.152.93 0 1.686.309 2.184.892.499.589.697 1.411.554 2.317zM84.096 13.075h-3.291a.954.954 0 0 0-.787.417l-4.539 6.686-1.924-6.425a.953.953 0 0 0-.912-.678h-3.234a.57.57 0 0 0-.541.754l3.625 10.638-3.408 4.811a.57.57 0 0 0 .465.9h3.287a.949.949 0 0 0 .781-.408l10.946-15.8a.57.57 0 0 0-.468-.895z"/>
+                <path fill="#009cde" d="M94.992 6.749h-6.84a.95.95 0 0 0-.938.802l-2.766 17.537a.569.569 0 0 0 .562.658h3.51a.665.665 0 0 0 .656-.562l.785-4.971a.95.95 0 0 1 .938-.803h2.164c4.506 0 7.105-2.18 7.785-6.5.307-1.89.012-3.375-.873-4.415-.971-1.142-2.694-1.746-4.983-1.746zm.789 6.405c-.373 2.454-2.248 2.454-4.062 2.454h-1.031l.725-4.583a.568.568 0 0 1 .562-.481h.473c1.234 0 2.4 0 3.002.704.359.42.468 1.044.331 1.906zM115.434 13.075h-3.273a.567.567 0 0 0-.562.481l-.145.916-.23-.332c-.709-1.029-2.289-1.373-3.867-1.373-3.619 0-6.709 2.741-7.311 6.586-.312 1.918.131 3.752 1.219 5.031 1 1.176 2.426 1.666 4.125 1.666 2.916 0 4.533-1.875 4.533-1.875l-.146.91a.57.57 0 0 0 .564.66h2.949a.95.95 0 0 0 .938-.803l1.771-11.209a.571.571 0 0 0-.565-.658zm-4.565 6.374c-.314 1.871-1.801 3.127-3.695 3.127-.949 0-1.711-.305-2.199-.883-.484-.574-.666-1.391-.514-2.301.297-1.855 1.805-3.152 3.67-3.152.93 0 1.686.309 2.184.892.501.589.699 1.411.554 2.317z"/>
+                <path fill="#003087" d="M119.295 7.23l-2.807 17.858a.569.569 0 0 0 .562.658h2.822c.469 0 .867-.34.939-.803l2.768-17.536a.57.57 0 0 0-.562-.659h-3.16a.571.571 0 0 0-.562.482z"/>
+              </svg>
+            </div>
+            <span class="method-name">PayPal</span>
+          </label>
+          
+          <label class="payment-method" [class.active]="paymentMethod === 'mobile'">
+            <input type="radio" name="method" value="mobile" [(ngModel)]="paymentMethod">
+            <span class="method-icon">📱</span>
+            <span class="method-name">Paiement mobile</span>
+          </label>
+          
+          <label class="payment-method" [class.active]="paymentMethod === 'cash'">
+            <input type="radio" name="method" value="cash" [(ngModel)]="paymentMethod">
+            <span class="method-icon">💵</span>
+            <span class="method-name">Espèces</span>
+          </label>
+        </div>
+
+        <div class="card-form" *ngIf="paymentMethod === 'card'">
+          <div class="form-group">
+            <label>Numéro de carte</label>
+            <input type="text" 
+                   [(ngModel)]="cardNumber" 
+                   placeholder="1234 5678 9012 3456"
+                   maxlength="19">
+          </div>
+          <div class="form-group">
+            <label>Nom sur la carte</label>
+            <input type="text" 
+                   [(ngModel)]="cardName" 
+                   placeholder="VOTRE NOM">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Expiration</label>
+              <input type="text" 
+                     [(ngModel)]="cardExpiry" 
+                     placeholder="MM/AA"
+                     maxlength="5">
+            </div>
+            <div class="form-group">
+              <label>CVV</label>
+              <input type="text" 
+                     [(ngModel)]="cardCvv" 
+                     placeholder="123"
+                     maxlength="3">
+            </div>
+          </div>
+        </div>
+
+        <div class="payment-info paypal-info" *ngIf="paymentMethod === 'paypal'">
+          <div class="paypal-box">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 124 33" width="100" class="paypal-logo-large">
+              <path fill="#003087" d="M46.211 6.749h-6.839a.95.95 0 0 0-.939.802l-2.766 17.537a.57.57 0 0 0 .564.658h3.265a.95.95 0 0 0 .939-.803l.746-4.73a.95.95 0 0 1 .938-.803h2.165c4.505 0 7.105-2.18 7.784-6.5.306-1.89.013-3.375-.872-4.415-.972-1.142-2.696-1.746-4.985-1.746zM47 13.154c-.374 2.454-2.249 2.454-4.062 2.454h-1.032l.724-4.583a.57.57 0 0 1 .563-.481h.473c1.235 0 2.4 0 3.002.704.359.42.469 1.044.332 1.906zM66.654 13.075h-3.275a.57.57 0 0 0-.563.481l-.145.916-.229-.332c-.709-1.029-2.29-1.373-3.868-1.373-3.619 0-6.71 2.741-7.312 6.586-.313 1.918.132 3.752 1.22 5.031.998 1.176 2.426 1.666 4.125 1.666 2.916 0 4.533-1.875 4.533-1.875l-.146.91a.57.57 0 0 0 .562.66h2.95a.95.95 0 0 0 .939-.803l1.77-11.209a.568.568 0 0 0-.561-.658zm-4.565 6.374c-.316 1.871-1.801 3.127-3.695 3.127-.951 0-1.711-.305-2.199-.883-.484-.574-.668-1.391-.514-2.301.295-1.855 1.805-3.152 3.67-3.152.93 0 1.686.309 2.184.892.499.589.697 1.411.554 2.317zM84.096 13.075h-3.291a.954.954 0 0 0-.787.417l-4.539 6.686-1.924-6.425a.953.953 0 0 0-.912-.678h-3.234a.57.57 0 0 0-.541.754l3.625 10.638-3.408 4.811a.57.57 0 0 0 .465.9h3.287a.949.949 0 0 0 .781-.408l10.946-15.8a.57.57 0 0 0-.468-.895z"/>
+              <path fill="#009cde" d="M94.992 6.749h-6.84a.95.95 0 0 0-.938.802l-2.766 17.537a.569.569 0 0 0 .562.658h3.51a.665.665 0 0 0 .656-.562l.785-4.971a.95.95 0 0 1 .938-.803h2.164c4.506 0 7.105-2.18 7.785-6.5.307-1.89.012-3.375-.873-4.415-.971-1.142-2.694-1.746-4.983-1.746zm.789 6.405c-.373 2.454-2.248 2.454-4.062 2.454h-1.031l.725-4.583a.568.568 0 0 1 .562-.481h.473c1.234 0 2.4 0 3.002.704.359.42.468 1.044.331 1.906zM115.434 13.075h-3.273a.567.567 0 0 0-.562.481l-.145.916-.23-.332c-.709-1.029-2.289-1.373-3.867-1.373-3.619 0-6.709 2.741-7.311 6.586-.312 1.918.131 3.752 1.219 5.031 1 1.176 2.426 1.666 4.125 1.666 2.916 0 4.533-1.875 4.533-1.875l-.146.91a.57.57 0 0 0 .564.66h2.949a.95.95 0 0 0 .938-.803l1.771-11.209a.571.571 0 0 0-.565-.658zm-4.565 6.374c-.314 1.871-1.801 3.127-3.695 3.127-.949 0-1.711-.305-2.199-.883-.484-.574-.666-1.391-.514-2.301.297-1.855 1.805-3.152 3.67-3.152.93 0 1.686.309 2.184.892.501.589.699 1.411.554 2.317z"/>
+              <path fill="#003087" d="M119.295 7.23l-2.807 17.858a.569.569 0 0 0 .562.658h2.822c.469 0 .867-.34.939-.803l2.768-17.536a.57.57 0 0 0-.562-.659h-3.16a.571.571 0 0 0-.562.482z"/>
+            </svg>
+            <p class="paypal-subtitle">Paiement sécurisé</p>
+          </div>
+
+        <div class="payment-info paypal-info" *ngIf="paymentMethod === 'paypal'">
+          <div class="paypal-box">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 124 33" width="120" class="paypal-logo-large">
+              <path fill="#003087" d="M46.211 6.749h-6.839a.95.95 0 0 0-.939.802l-2.766 17.537a.57.57 0 0 0 .564.658h3.265a.95.95 0 0 0 .939-.803l.746-4.73a.95.95 0 0 1 .938-.803h2.165c4.505 0 7.105-2.18 7.784-6.5.306-1.89.013-3.375-.872-4.415-.972-1.142-2.696-1.746-4.985-1.746zM47 13.154c-.374 2.454-2.249 2.454-4.062 2.454h-1.032l.724-4.583a.57.57 0 0 1 .563-.481h.473c1.235 0 2.4 0 3.002.704.359.42.469 1.044.332 1.906zM66.654 13.075h-3.275a.57.57 0 0 0-.563.481l-.145.916-.229-.332c-.709-1.029-2.29-1.373-3.868-1.373-3.619 0-6.71 2.741-7.312 6.586-.313 1.918.132 3.752 1.22 5.031.998 1.176 2.426 1.666 4.125 1.666 2.916 0 4.533-1.875 4.533-1.875l-.146.91a.57.57 0 0 0 .562.66h2.95a.95.95 0 0 0 .939-.803l1.77-11.209a.568.568 0 0 0-.561-.658zm-4.565 6.374c-.316 1.871-1.801 3.127-3.695 3.127-.951 0-1.711-.305-2.199-.883-.484-.574-.668-1.391-.514-2.301.295-1.855 1.805-3.152 3.67-3.152.93 0 1.686.309 2.184.892.499.589.697 1.411.554 2.317zM84.096 13.075h-3.291a.954.954 0 0 0-.787.417l-4.539 6.686-1.924-6.425a.953.953 0 0 0-.912-.678h-3.234a.57.57 0 0 0-.541.754l3.625 10.638-3.408 4.811a.57.57 0 0 0 .465.9h3.287a.949.949 0 0 0 .781-.408l10.946-15.8a.57.57 0 0 0-.468-.895z"/>
+              <path fill="#009cde" d="M94.992 6.749h-6.84a.95.95 0 0 0-.938.802l-2.766 17.537a.569.569 0 0 0 .562.658h3.51a.665.665 0 0 0 .656-.562l.785-4.971a.95.95 0 0 1 .938-.803h2.164c4.506 0 7.105-2.18 7.785-6.5.307-1.89.012-3.375-.873-4.415-.971-1.142-2.694-1.746-4.983-1.746zm.789 6.405c-.373 2.454-2.248 2.454-4.062 2.454h-1.031l.725-4.583a.568.568 0 0 1 .562-.481h.473c1.234 0 2.4 0 3.002.704.359.42.468 1.044.331 1.906zM115.434 13.075h-3.273a.567.567 0 0 0-.562.481l-.145.916-.23-.332c-.709-1.029-2.289-1.373-3.867-1.373-3.619 0-6.709 2.741-7.311 6.586-.312 1.918.131 3.752 1.219 5.031 1 1.176 2.426 1.666 4.125 1.666 2.916 0 4.533-1.875 4.533-1.875l-.146.91a.57.57 0 0 0 .564.66h2.949a.95.95 0 0 0 .938-.803l1.771-11.209a.571.571 0 0 0-.565-.658zm-4.565 6.374c-.314 1.871-1.801 3.127-3.695 3.127-.949 0-1.711-.305-2.199-.883-.484-.574-.666-1.391-.514-2.301.297-1.855 1.805-3.152 3.67-3.152.93 0 1.686.309 2.184.892.501.589.699 1.411.554 2.317z"/>
+              <path fill="#003087" d="M119.295 7.23l-2.807 17.858a.569.569 0 0 0 .562.658h2.822c.469 0 .867-.34.939-.803l2.768-17.536a.57.57 0 0 0-.562-.659h-3.16a.571.571 0 0 0-.562.482z"/>
+            </svg>
+            <h4>Vous serez redirigé vers PayPal</h4>
+            <p>Connectez-vous avec votre compte PayPal pour finaliser le paiement de manière 100% sécurisée</p>
+            <div class="security-badges">
+              <span class="badge">🔒 Cryptage SSL</span>
+              <span class="badge">✓ Protection acheteur</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="payment-info" *ngIf="paymentMethod === 'mobile'">
+          <p>💳 Le paiement mobile sera traité via votre application bancaire</p>
+        </div>
+
+        <div class="payment-info" *ngIf="paymentMethod === 'cash'">
+          <p>💵 Paiement en espèces à confirmer lors de la réception des billets</p>
+        </div>
+
+        <div class="payment-total">
+          <span>Montant total</span>
+          <span class="amount">{{ total | number:'1.0-0' }} MAD</span>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-back" (click)="backToSummary()">← Retour</button>
+        <button class="btn-pay" (click)="goToEmail()">
+          💳 Payer {{ total | number:'1.0-0' }} MAD
+        </button>
+      </div>
+    </div>
+
+    <!-- ÉTAPE 2.5: Saisie de l'email - FORCÉ TOUJOURS VISIBLE -->
+    <div class="step-content email-step" [style.display]="currentStep === 'email' ? 'block !important' : 'none'" [style.visibility]="currentStep === 'email' ? 'visible !important' : 'hidden'" [style.opacity]="currentStep === 'email' ? '1 !important' : '0'" [style.position]="'relative'" [style.z-index]="'999999'" [attr.data-step]="currentStep" [class.force-show]="currentStep === 'email'">
+      <div class="modal-header">
+        <h2>📧 Entrez votre adresse email</h2>
+        <button class="close-btn" (click)="closeModal()">×</button>
+      </div>
+
+      <div class="email-form">
+        <p class="info-text">
+          <strong>Important :</strong> Veuillez entrer votre adresse email pour recevoir vos tickets de réservation par email.
+        </p>
+        
+        <div class="form-group">
+          <label for="userEmailInput">Adresse email <span style="color: red;">*</span></label>
+          <input 
+                 #userEmailInput
+                 id="userEmailInput"
+                 type="email" 
+                 [(ngModel)]="userEmail" 
+                 placeholder="exemple@email.com"
+                 class="email-input"
+                 required
+                 autofocus
+                 (keyup.enter)="processCheckout()">
+          <small class="form-hint">Vos tickets seront envoyés à cette adresse</small>
+        </div>
+
+        <div class="error-message" *ngIf="errorMessage" style="color: red; margin-top: 10px; padding: 10px; background: #ffebee; border-radius: 4px;">
+          ⚠️ {{ errorMessage }}
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-back" (click)="backToPayment()">← Retour</button>
+        <button class="btn-validate" (click)="processCheckout()" [disabled]="!userEmail || !isValidEmail(userEmail)">
+          ✓ Valider et confirmer le paiement
+        </button>
+      </div>
+    </div>
+
+    <!-- ÉTAPE 3: Traitement en cours -->
+    <div class="step-content processing" *ngIf="currentStep === 'processing'">
+      <div class="processing-animation">
+        <div class="spinner-large"></div>
+        <h2>Traitement du paiement...</h2>
+        <p>Ne fermez pas cette fenêtre</p>
+        <p class="progress">{{ successCount }} / {{ items.length }} réservation(s) traitée(s)</p>
+      </div>
+    </div>
+
+    <!-- ÉTAPE 4: Succès -->
+    <div class="step-content success" *ngIf="currentStep === 'success'">
+      <div class="success-animation">
+        <div class="success-icon">✓</div>
+        <h2>Paiement confirmé !</h2>
+        <p>Vos {{ successCount }} réservation(s) ont été validées avec succès</p>
+        
+        <div class="booking-list">
+          <div class="booking-item" *ngFor="let booking of bookings">
+            <span class="booking-id">Réservation #{{ booking.id.substring(0, 8) }}</span>
+            <span class="booking-status">✅ Confirmée</span>
+          </div>
+        </div>
+
+        <p class="info-text">
+          📧 Un email de confirmation vous a été envoyé<br>
+          📱 Vous recevrez également un SMS de rappel
+        </p>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-finish" (click)="finishCheckout()">
+          Terminer
+        </button>
+      </div>
+    </div>
+
+    <!-- ÉTAPE 5: Erreur -->
+    <div class="step-content error" *ngIf="currentStep === 'error'">
+      <div class="error-animation">
+        <div class="error-icon">✕</div>
+        <h2>Échec du paiement</h2>
+        <p class="error-msg">{{ errorMessage }}</p>
+        <p>{{ successCount }} / {{ items.length }} réservation(s) ont été traitées avant l'erreur</p>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-cancel" (click)="closeModal()">Fermer</button>
+        <button class="btn-retry" (click)="retry()">Réessayer le paiement</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+

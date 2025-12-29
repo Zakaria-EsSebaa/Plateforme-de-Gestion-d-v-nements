@@ -1,0 +1,65 @@
+spring:
+  application:
+    name: notification-service
+  config:
+    import: optional:configserver:http://localhost:8888
+  # Configuration locale en fallback si config-server n'est pas disponible
+  datasource:
+    url: jdbc:mysql://localhost:3306/jee_notification?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC
+    username: root
+    password:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+  # Configuration email SMTP (Gmail)
+  # ⚠️ IMPORTANT : Pour utiliser Gmail, vous devez créer un "Mot de passe d'application"
+  # Voir le fichier CONFIGURATION-GMAIL.md pour les instructions détaillées
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    # Remplacez par votre email Gmail (ex: votremail@gmail.com)
+    username: ${MAIL_USERNAME:}
+    # Remplacez par votre mot de passe d'application Gmail (16 caractères)
+    # ⚠️ NE METTEZ JAMAIS votre mot de passe Gmail normal ici !
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+          connectiontimeout: 10000
+          timeout: 10000
+          writetimeout: 10000
+    # Pour activer l'envoi d'emails réels :
+    # 1. Créez un mot de passe d'application Gmail (voir CONFIGURATION-GMAIL.md)
+    # 2. Définissez les variables d'environnement :
+    #    - MAIL_USERNAME=votremail@gmail.com
+    #    - MAIL_PASSWORD=votre_mot_de_passe_application
+    # 3. Ou modifiez directement les valeurs ci-dessus (moins sécurisé)
+
+server:
+  port: 8095
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+app:
+  security:
+    jwt:
+      secret: ChangeMeToAStrongSecretKeyForJwtSigning123!
+      expiration-ms: 86400000
+

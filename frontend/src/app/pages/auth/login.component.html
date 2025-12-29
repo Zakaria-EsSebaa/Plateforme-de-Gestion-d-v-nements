@@ -1,0 +1,110 @@
+<div class="auth-container">
+  <div class="glass-overlay"></div>
+  <div class="auth-grid">
+    <div class="panel form-panel">
+      <div class="logo-block">
+        <span class="badge">Suite micro-services</span>
+        <h1>EventVerse</h1>
+        <p>Connectez-vous pour accéder à vos tableaux de bord métiers.</p>
+      </div>
+
+      <div class="tabs">
+        <button [class.active]="mode === 'login'" (click)="switchMode('login')">Connexion</button>
+        <button [class.active]="mode === 'register'" (click)="switchMode('register')">Inscription</button>
+      </div>
+
+      <div class="alert error" *ngIf="error">{{ error }}</div>
+
+      <form *ngIf="mode === 'login'" (ngSubmit)="onLogin()" class="form-grid">
+        <label>
+          <span>Email professionnel</span>
+          <input
+            type="email"
+            name="loginEmail"
+            [(ngModel)]="loginEmail"
+            required
+            placeholder="prenom.nom@eventverse.com" />
+        </label>
+        <label>
+          <span>Mot de passe</span>
+          <input
+            type="password"
+            name="loginPassword"
+            [(ngModel)]="loginPassword"
+            required
+            placeholder="••••••••" />
+        </label>
+        <button class="btn-primary" type="submit" [disabled]="loading">
+          {{ loading ? 'Connexion...' : 'Se connecter' }}
+        </button>
+      </form>
+
+      <form *ngIf="mode === 'register'" (ngSubmit)="onRegister()" class="form-grid">
+        <label>
+          <span>Nom complet</span>
+          <input
+            type="text"
+            name="registerFullName"
+            [(ngModel)]="registerFullName"
+            required
+            placeholder="Imane Farah" />
+        </label>
+
+        <label>
+          <span>Email</span>
+          <input
+            type="email"
+            name="registerEmail"
+            [(ngModel)]="registerEmail"
+            required
+            placeholder="prenom.nom@entreprise.com" />
+        </label>
+
+        <label>
+          <span>Mot de passe</span>
+          <input
+            type="password"
+            name="registerPassword"
+            [(ngModel)]="registerPassword"
+            required
+            placeholder="••••••••" />
+        </label>
+
+        <label>
+          <span>Sélectionner un profil</span>
+          <select name="registerRole" [(ngModel)]="registerRole">
+            <option value="CLIENT">👤 Client – Réserver</option>
+            <option value="ORGANIZER">🎪 Organisateur – Créer</option>
+            <option value="ADMIN">⚙️ Admin – Superviser</option>
+          </select>
+        </label>
+
+        <button class="btn-primary" type="submit" [disabled]="loading">
+          {{ loading ? 'Inscription...' : 'Créer mon compte' }}
+        </button>
+      </form>
+
+      <p class="legal">
+        En continuant, vous acceptez nos <a href="#">Conditions générale</a> et notre <a href="#">Politique de confidentialité</a>.
+      </p>
+    </div>
+
+    <div class="panel info-panel">
+      <h3>Nos profils disponibles</h3>
+      <p>Chaque rôle déverrouille une expérience dédiée au sein de la plateforme.</p>
+
+      <div class="role-card" *ngFor="let role of roleHighlights">
+        <header>
+          <span class="icon">{{ role.icon }}</span>
+          <div>
+            <strong>{{ role.title }}</strong>
+            <small>{{ role.subtitle }}</small>
+          </div>
+        </header>
+        <ul>
+          <li *ngFor="let item of role.bullets">{{ item }}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

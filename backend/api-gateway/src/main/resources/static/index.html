@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventVerse - Plateforme de gestion d'événements</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        header {
+            text-align: center;
+            padding: 3rem 0;
+            animation: fadeIn 1s ease-in;
+        }
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: slideUp 0.6s ease-out;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.2);
+        }
+        .card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #ffd700;
+        }
+        .card p {
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+        .btn {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.8rem 2rem;
+            background: #ffd700;
+            color: #333;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background: #ffed4e;
+            transform: scale(1.05);
+        }
+        .status {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            text-align: center;
+        }
+        .status-item {
+            display: inline-block;
+            margin: 0 1rem;
+            padding: 0.5rem 1rem;
+            background: rgba(76, 175, 80, 0.3);
+            border-radius: 10px;
+        }
+        .api-test {
+            margin-top: 2rem;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+        }
+        #response {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎉 EventVerse</h1>
+            <p class="subtitle">Plateforme de Gestion d'Événements - Architecture Micro-services</p>
+        </header>
+
+        <div class="status">
+            <h3>État des Services</h3>
+            <div style="margin-top: 1rem;">
+                <span class="status-item">✅ Config Server</span>
+                <span class="status-item">✅ Eureka Discovery</span>
+                <span class="status-item">✅ API Gateway (8080)</span>
+                <span class="status-item">✅ User Service</span>
+                <span class="status-item">✅ Event Service</span>
+                <span class="status-item">✅ Booking Service</span>
+                <span class="status-item">✅ Payment Service</span>
+                <span class="status-item">✅ Notification Service</span>
+            </div>
+        </div>
+
+        <div class="dashboard">
+            <div class="card" style="animation-delay: 0.1s;">
+                <h2>👤 Client</h2>
+                <p>Consultez les événements disponibles, réservez jusqu'à 4 tickets par événement, payez en ligne et recevez vos confirmations.</p>
+                <button class="btn" onclick="testAPI('/api/events')">Voir les événements</button>
+            </div>
+
+            <div class="card" style="animation-delay: 0.2s;">
+                <h2>🎪 Organisateur</h2>
+                <p>Créez et gérez vos événements, définissez les capacités, suivez les réservations en temps réel.</p>
+                <button class="btn" onclick="alert('Authentification requise - utilisez /api/auth/login')">Gérer mes événements</button>
+            </div>
+
+            <div class="card" style="animation-delay: 0.3s;">
+                <h2>⚙️ Administrateur</h2>
+                <p>Supervisez l'ensemble de la plateforme, gérez les utilisateurs, contrôlez les opérations et assurez la cohérence globale.</p>
+                <button class="btn" onclick="window.open('http://localhost:8761', '_blank')">Dashboard Eureka</button>
+            </div>
+        </div>
+
+        <div class="api-test">
+            <h3>🧪 Test des API REST</h3>
+            <p style="margin: 1rem 0;">Testez les endpoints disponibles :</p>
+            <button class="btn" onclick="testAPI('/api/events')">GET /api/events</button>
+            <button class="btn" onclick="registerUser()">POST /api/auth/register</button>
+            <button class="btn" onclick="testAPI('/api/auth/login', 'POST', {email: 'test@example.com', password: 'test123'})">POST /api/auth/login</button>
+            <div id="response"></div>
+        </div>
+
+        <div style="text-align: center; margin-top: 3rem; opacity: 0.8;">
+            <p>🔧 Technologies : Spring Boot + Spring Cloud + Hibernate + MySQL + JWT + Resilience4j</p>
+            <p style="margin-top: 0.5rem;">📦 Micro-services : User • Event • Booking • Payment • Notification</p>
+        </div>
+    </div>
+
+    <script>
+        async function testAPI(endpoint, method = 'GET', body = null) {
+            const responseDiv = document.getElementById('response');
+            responseDiv.textContent = `⏳ Requête en cours vers ${endpoint}...`;
+            
+            try {
+                const options = {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                };
+                
+                if (body) {
+                    options.body = JSON.stringify(body);
+                }
+                
+                const response = await fetch(endpoint, options);
+                const data = await response.json();
+                
+                responseDiv.textContent = `✅ Réponse (${response.status}):\n\n${JSON.stringify(data, null, 2)}`;
+            } catch (error) {
+                responseDiv.textContent = `❌ Erreur:\n\n${error.message}`;
+            }
+        }
+
+        function registerUser() {
+            const user = {
+                fullName: 'Utilisateur Test',
+                email: 'test' + Date.now() + '@example.com',
+                password: 'test123456'
+            };
+            testAPI('/api/auth/register', 'POST', user);
+        }
+
+        // Test automatique au chargement
+        window.addEventListener('load', () => {
+            console.log('EventVerse Platform - Microservices Architecture');
+            console.log('API Gateway: http://localhost:8080');
+            console.log('Eureka Dashboard: http://localhost:8761');
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+

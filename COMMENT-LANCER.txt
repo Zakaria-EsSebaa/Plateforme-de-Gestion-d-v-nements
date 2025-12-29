@@ -1,0 +1,47 @@
+╔══════════════════════════════════════════════════════╗
+║         EVENTVERSE - COMMENT LANCER LE PROJET        ║
+╚══════════════════════════════════════════════════════╝
+
+ÉTAPE 1 : Double-cliquer sur ce fichier
+═══════════════════════════════════════════════════════
+
+    DEMARRER-TOUT.bat
+
+8 fenêtres CMD vont s'ouvrir automatiquement.
+
+
+ÉTAPE 2 : Attendre 3 minutes
+═══════════════════════════════════════════════════════
+
+Chaque fenêtre doit afficher :
+
+    Started [ServiceName]Application in X.XXX seconds
+
+
+ÉTAPE 3 : Ouvrir le navigateur
+═══════════════════════════════════════════════════════
+
+    http://localhost:4200
+
+
+✅ TESTER LES 3 RÔLES
+═══════════════════════════════════════════════════════
+
+1. Créer un compte CLIENT
+   → Consulter événements, réserver tickets
+
+2. Créer un compte ORGANIZER  
+   → Créer/Modifier/Supprimer événements
+
+3. Créer un compte ADMIN
+   → Valider/Rejeter événements
+
+
+C'EST TOUT !
+═══════════════════════════════════════════════════════
+
+Si erreur : vérifier que MySQL tourne (net start MySQL80)
+
+
+
+
